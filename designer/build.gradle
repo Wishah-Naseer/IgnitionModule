@@ -1,0 +1,9 @@
+dependencies {
+    compileOnly project(':common')
+    compileOnly project(':client')    // needed for component class references in descriptors
+    compileOnly "com.inductiveautomation.ignitionsdk:ignition-common:${sdk_version}"
+    compileOnly "com.inductiveautomation.ignitionsdk:designer-api:${sdk_version}"
+    compileOnly "com.inductiveautomation.ignitionsdk:vision-common:${sdk_version}"
+    compileOnly "com.inductiveautomation.ignitionsdk:vision-client:${sdk_version}"
+    compileOnly "com.inductiveautomation.ignitionsdk:vision-designer:${sdk_version}"
+}

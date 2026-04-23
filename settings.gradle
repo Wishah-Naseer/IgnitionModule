@@ -1,0 +1,10 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        maven { url 'https://nexus.inductiveautomation.com/repository/public' }
+    }
+}
+
+rootProject.name = 'custom-components-module'
+
+include('common', 'gateway', 'client', 'designer')

@@ -1,0 +1,7 @@
+dependencies {
+    compileOnly project(':common')
+    compileOnly "com.inductiveautomation.ignitionsdk:ignition-common:${sdk_version}"
+    compileOnly "com.inductiveautomation.ignitionsdk:client-api:${sdk_version}"
+    compileOnly "com.inductiveautomation.ignitionsdk:vision-common:${sdk_version}"
+    compileOnly "com.inductiveautomation.ignitionsdk:vision-client:${sdk_version}"
+}

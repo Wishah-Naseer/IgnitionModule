@@ -1,0 +1,48 @@
+plugins {
+    id 'io.ia.sdk.modl' version '0.1.1'
+}
+
+allprojects {
+    apply plugin: 'java'
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(11)
+        }
+    }
+
+    repositories {
+        maven { url 'https://nexus.inductiveautomation.com/repository/public' }
+        mavenCentral()
+    }
+}
+
+ignitionModule {
+    name.set('Custom Components')
+    fileName.set('custom-components.modl')
+    id.set('com.example.custom-components')
+    moduleVersion.set(project.version.toString())
+    license.set('license.html')
+
+    // Scopes: G=Gateway, C=Client, D=Designer
+    projectScopes.putAll([
+        ':common'   : 'GCD',
+        ':gateway'  : 'G',
+        ':client'   : 'CD',
+        ':designer' : 'D'
+    ])
+
+    // Declare dependency on the Vision module (must be loaded first)
+    moduleDependencies.putAll([
+        'com.inductiveautomation.vision': 'CD'
+    ])
+
+    hooks.putAll([
+        'com.example.ignition.gateway.GatewayHook'   : 'G',
+        'com.example.ignition.designer.DesignerHook' : 'D',
+        'com.example.ignition.client.ClientHook'     : 'C'
+    ])
+
+    requiredIgnitionVersion.set('8.1.0')
+    requiredFrameworkVersion.set('8')
+}
