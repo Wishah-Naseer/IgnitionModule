@@ -1,0 +1,3 @@
+dependencies {
+    compileOnly "com.inductiveautomation.ignitionsdk:ignition-common:${sdk_version}"
+}
